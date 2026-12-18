@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dceaff">
+  <title>All Certificates | Ima Aulia</title>
+
+  <style>
+    /* =====================================
+       ALL CERTIFICATES PAGE
+    ===================================== */
+
+    .certificates-page {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(130,177,238,.16), transparent 27rem),
+        radial-gradient(circle at 92% 58%, rgba(183,157,232,.14), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .certificates-page a {
+      text-decoration: none;
+    }
+
+    /* =====================================
+       NAVBAR - PASTEL BLUE & LAVENDER
+    ===================================== */
+
+    .certificates-page .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(
+        110deg,
+        #dceaff 0%,
+        #e8e6fb 50%,
+        #dceef8 100%
+      );
+      border-bottom: 1px solid rgba(115,153,207,.3);
+      box-shadow: 0 4px 20px rgba(83,120,175,.10);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .certificates-page .nav {
+      min-height: var(--header, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .certificates-page .brand {
+      color: #304d76;
+      font: 700 1.5rem/1 "Space Grotesk", sans-serif;
+      letter-spacing: -.05em;
+    }
+
+    .certificates-page .brand i {
+      color: #789bd1;
+      font-style: normal;
+    }
+
+    .certificates-page .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .certificates-page .nav-links > a {
+      color: #526987;
+      font-size: .82rem;
+      font-weight: 600;
+      transition: .25s ease;
+    }
+
+    .certificates-page .nav-links > a:hover {
+      color: #527dbb;
+      transform: translateY(-2px);
+    }
+
+    .certificates-page .theme-toggle {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(105,143,198,.35);
+      border-radius: 50%;
+      background: rgba(255,255,255,.55);
+      color: #527dbb;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .certificates-page .theme-toggle:hover {
+      background: #789bd1;
+      color: white;
+      transform: rotate(12deg);
+    }
+
+    .certificates-page .menu-toggle {
+      display: none;
+      width: 42px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .certificates-page .menu-toggle span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      margin: 5px auto;
+      background: #304d76;
+      transition: .25s;
+    }
+
+    /* NAVBAR DARK MODE */
+
+    [data-theme="dark"] .certificates-page .site-header {
+      background: linear-gradient(
+        110deg,
+        #263b59,
+        #34304f,
+        #263f50
+      );
+      border-bottom: 1px solid rgba(160,185,225,.2);
+    }
+
+    [data-theme="dark"] .certificates-page .brand {
+      color: #edf4ff;
+    }
+
+    [data-theme="dark"] .certificates-page .nav-links > a {
+      color: #c5d3e8;
+    }
+
+    [data-theme="dark"] .certificates-page .nav-links > a:hover {
+      color: #a9c9fa;
+    }
+
+    [data-theme="dark"] .certificates-page .theme-toggle {
+      background: rgba(255,255,255,.1);
+      color: #c5d9fa;
+      border-color: rgba(255,255,255,.2);
+    }
+
+    [data-theme="dark"] .certificates-page .menu-toggle span {
+      background: #edf4ff;
+    }
+
+    /* =====================================
+       MAIN LAYOUT
+    ===================================== */
+
+    .certificates-page .cert-gallery {
+      position: relative;
+      width: 100%;
+      padding: 48px 0 85px;
+      isolation: isolate;
+    }
+
+    .certificates-page .cert-gallery::before,
+    .certificates-page .cert-gallery::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .certificates-page .cert-gallery::before {
+      top: 230px;
+      left: -210px;
+      background: rgba(111,165,235,.16);
+    }
+
+    .certificates-page .cert-gallery::after {
+      top: 680px;
+      right: -210px;
+      background: rgba(174,143,226,.15);
+    }
+
+    .certificates-page .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* BACK LINK */
+
+    .certificates-page .cert-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .certificates-page .cert-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--surface);
+      font-size: .78rem;
+      transition: .25s ease;
+    }
+
+    .certificates-page .cert-back:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      transform: translateX(-3px);
+    }
+
+    .certificates-page .cert-breadcrumb {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .certificates-page .cert-breadcrumb span {
+      color: var(--primary);
+    }
+
+    /* =====================================
+       HERO SECTION
+    ===================================== */
+
+    .certificates-page .cert-page-header {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: center;
+      gap: 35px;
+      margin-bottom: 48px;
+      padding: clamp(28px,5vw,55px);
+      border: 1px solid rgba(123,164,225,.25);
+      border-radius: 28px;
+      background: linear-gradient(
+        125deg,
+        rgba(190,216,250,.48),
+        rgba(224,214,248,.46) 58%,
+        rgba(220,239,250,.5)
+      );
+      box-shadow: 0 18px 50px rgba(76,112,166,.08);
+      overflow: hidden;
+    }
+
+    .certificates-page .cert-page-header::after {
+      content: "✦";
+      position: absolute;
+      right: 30%;
+      top: 5px;
+      color: rgba(255,255,255,.75);
+      font-size: 5rem;
+      pointer-events: none;
+    }
+
+    .certificates-page .cert-page-heading {
+      position: relative;
+      z-index: 1;
+    }
+
+    .certificates-page .section-index {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #527db7;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+    }
+
+    .certificates-page .cert-page-heading h1 {
+      margin: 0;
+      color: #243b5d;
+      font: 700 clamp(2.5rem,6vw,4.6rem)/1.05 "Space Grotesk",sans-serif;
+      letter-spacing: -.065em;
+    }
+
+    .certificates-page .cert-page-heading h1 em {
+      color: #7899cf;
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .certificates-page .cert-page-heading p {
+      max-width: 560px;
+      margin: 20px 0 0;
+      color: #62738d;
+      font-size: .9rem;
+      line-height: 1.85;
+    }
+
+    /* CERTIFICATE COUNTER */
+
+    .certificates-page .cert-total {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 145px;
+      min-height: 145px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 24px;
+      background: rgba(255,255,255,.58);
+      box-shadow: 0 10px 28px rgba(74,105,153,.08);
+      text-align: center;
+    }
+
+    .certificates-page .cert-total strong {
+      color: #557fb9;
+      font: 700 3rem/1 "Space Grotesk",sans-serif;
+    }
+
+    .certificates-page .cert-total span {
+      max-width: 105px;
+      margin-top: 8px;
+      color: #687b98;
+      font-size: .65rem;
+      line-height: 1.5;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* =====================================
+       SECTION HEADING
+    ===================================== */
+
+    .certificates-page .cert-list-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 22px;
+    }
+
+    .certificates-page .cert-list-heading h2 {
+      margin: 0;
+      font: 700 1.35rem "Space Grotesk",sans-serif;
+      letter-spacing: -.035em;
+    }
+
+    .certificates-page .cert-list-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .certificates-page .cert-list-heading > span {
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    /* =====================================
+       CERTIFICATE GRID
+    ===================================== */
+
+    .certificates-page .all-cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 24px;
+    }
+
+    .certificates-page .certificate-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(130,165,225,.24);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 9px 28px rgba(48,76,119,.07);
+      transition: transform .3s ease,
+                  box-shadow .3s ease,
+                  border-color .3s ease;
+    }
+
+    .certificates-page .certificate-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(105,151,216,.58);
+      box-shadow: 0 18px 38px rgba(48,91,151,.13);
+    }
+
+    /* CERTIFICATE IMAGE */
+
+    .certificates-page .certificate-thumb {
+      display: grid;
+      place-items: center;
+      height: 220px;
+      margin: 11px 11px 0;
+      padding: 13px;
+      overflow: hidden;
+      border-radius: 13px;
+      background: linear-gradient(
+        135deg,
+        #e7f0ff,
+        #eee9fb 55%,
+        #e6f5fb
+      );
+    }
+
+    .certificates-page .certificate-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform .4s ease;
+    }
+
+    .certificates-page .certificate-card:hover .certificate-thumb img {
+      transform: scale(1.035);
+    }
+
+    /* CERTIFICATE INFORMATION */
+
+    .certificates-page .certificate-info {
+      padding: 18px 19px 8px;
+      text-align: center;
+    }
+
+    .certificates-page .certificate-info > span {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: #7394c5;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .certificates-page .certificate-info h3 {
+      min-height: 48px;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-size: .96rem;
+      line-height: 1.5;
+    }
+
+    .certificates-page .certificate-info small {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 30px;
+      background: rgba(124,164,222,.13);
+      color: var(--muted);
+      font-size: .68rem;
+    }
+
+    /* VIEW BUTTON */
+
+    .certificates-page .cert-view {
+      display: block;
+      margin: 15px auto 19px;
+      padding: 9px 19px;
+      border: 1px solid rgba(115,153,207,.42);
+      border-radius: 30px;
+      background: rgba(125,170,235,.11);
+      color: #668bc1;
+      font-size: .75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .certificates-page .cert-view:hover {
+      border-color: #729bd0;
+      background: #729bd0;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* =====================================
+       FOOTER
+    ===================================== */
+
+    .certificates-page .cert-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 65px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+    }
+
+    .certificates-page .cert-bottom-note {
+      color: var(--muted);
+      font-size: .73rem;
+    }
+
+    .certificates-page .cert-bottom-note span {
+      color: var(--primary);
+    }
+
+    /* =====================================
+       DARK MODE
+    ===================================== */
+
+    [data-theme="dark"] .certificates-page .cert-page-header {
+      background: linear-gradient(
+        125deg,
+        rgba(55,83,125,.55),
+        rgba(85,68,119,.45),
+        rgba(48,89,110,.4)
+      );
+      border-color: rgba(140,170,220,.22);
+    }
+
+    [data-theme="dark"] .certificates-page .cert-page-heading h1 {
+      color: #eef4ff;
+    }
+
+    [data-theme="dark"] .certificates-page .cert-page-heading h1 em {
+      color: #a9c5f2;
+    }
+
+    [data-theme="dark"] .certificates-page .cert-page-heading p,
+    [data-theme="dark"] .certificates-page .section-index {
+      color: #c0cee4;
+    }
+
+    [data-theme="dark"] .certificates-page .cert-total {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.17);
+    }
+
+    [data-theme="dark"] .certificates-page .cert-total strong {
+      color: #b8d0f5;
+    }
+
+    [data-theme="dark"] .certificates-page .cert-total span {
+      color: #d0d9e8;
+    }
+
+    [data-theme="dark"] .certificates-page .certificate-card {
+      background: linear-gradient(
+        145deg,
+        rgba(74,99,139,.22),
+        var(--surface)
+      );
+      border-color: rgba(145,170,211,.2);
+    }
+
+    [data-theme="dark"] .certificates-page .certificate-thumb {
+      background: #e9edf7;
+    }
+
+    [data-theme="dark"] .certificates-page .cert-view {
+      color: #b6cff3;
+      border-color: rgba(151,184,232,.35);
+      background: rgba(124,164,222,.1);
+    }
+
+    /* =====================================
+       RESPONSIVE - TABLET
+    ===================================== */
+
+    @media (max-width: 900px) {
+      .certificates-page .all-cert-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .certificates-page .cert-page-header {
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+      }
+
+      .certificates-page .cert-total {
+        min-width: 125px;
+        min-height: 125px;
+      }
+    }
+
+    /* =====================================
+       RESPONSIVE - MOBILE
+    ===================================== */
+
+    @media (max-width: 700px) {
+      .certificates-page .menu-toggle {
+        display: block;
+      }
+
+      .certificates-page .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 22px 18px;
+        border-bottom: 1px solid rgba(115,153,207,.3);
+        background: linear-gradient(
+          145deg,
+          #dceaff,
+          #e8e6fb,
+          #dceef8
+        );
+      }
+
+      [data-theme="dark"] .certificates-page .nav-links {
+        background: linear-gradient(
+          145deg,
+          #263b59,
+          #34304f,
+          #263f50
+        );
+      }
+
+      .certificates-page .nav-links.active {
+        display: flex;
+      }
+
+      .certificates-page .nav-links > a {
+        padding: 12px 0;
+      }
+
+      .certificates-page .theme-toggle {
+        margin-top: 8px;
+      }
+
+      .certificates-page .cert-topline {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .certificates-page .cert-page-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 32px 22px;
+      }
+
+      .certificates-page .cert-page-heading p {
+        margin-inline: auto;
+      }
+
+      .certificates-page .cert-total {
+        min-height: auto;
+        min-width: 0;
+        flex-direction: row;
+        justify-self: center;
+        gap: 12px;
+        padding: 10px 18px;
+        border-radius: 16px;
+      }
+
+      .certificates-page .cert-total strong {
+        font-size: 2rem;
+      }
+
+      .certificates-page .cert-total span {
+        max-width: 110px;
+        margin: 0;
+        text-align: left;
+      }
+
+      .certificates-page .cert-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .certificates-page .container {
+        width: min(100% - 30px, 440px);
+      }
+
+      .certificates-page .cert-gallery {
+        padding-top: 28px;
+      }
+
+      .certificates-page .cert-page-heading h1 {
+        font-size: clamp(2.35rem,11vw,3.2rem);
+      }
+
+      .certificates-page .cert-page-heading p {
+        font-size: .82rem;
+      }
+
+      .certificates-page .all-cert-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .certificates-page .certificate-thumb {
+        height: 225px;
+      }
+
+      .certificates-page .certificate-info h3 {
+        min-height: 0;
+      }
+
+      .certificates-page .cert-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* =====================================
+   FIX LAYOUT - CENTER & FULL WIDTH
+===================================== */
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body.certificates-page {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 320px;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+
+.certificates-page .site-header {
+  width: 100% !important;
+  max-width: none !important;
+  left: 0;
+  right: 0;
+}
+
+.certificates-page .nav.container {
+  width: min(1120px, calc(100% - 40px)) !important;
+  max-width: 1120px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.certificates-page .cert-gallery {
+  width: 100%;
+  max-width: 100%;
+}
+
+.certificates-page .cert-gallery > .container {
+  display: block;
+  width: min(1120px, calc(100% - 40px)) !important;
+  max-width: 1120px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.certificates-page .all-cert-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.certificates-page .certificate-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.certificates-page *,
+.certificates-page *::before,
+.certificates-page *::after {
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .certificates-page .all-cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .certificates-page .all-cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer {
+  display: flex;
+  gap: 30px;
+  margin-top: 35px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  max-width: 650px;
+  color: var(--muted-2);
+  font-size: 15px;
+  text-align: center;
+}
+
+  </style>
+</head>
+
+<body class="certificates-page">
+
+  <!-- =====================================
+       NAVBAR
+  ====================================== -->
+
+  <header class="site-header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+
+      <a class="brand" href="index.html#home" aria-label="Ima home">
+        <span>Ima</span><i>.</i>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#certificates">Certificates</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark and light mode"
+        >
+          <span class="theme-icon">☀</span>
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
+  <main class="cert-gallery">
+    <div class="container">
+
+      <!-- TOP NAVIGATION -->
+
+      <div class="cert-topline">
+
+        <a href="index.html#certificates" class="cert-back">
+          ← <span>Back to Portfolio</span>
+        </a>
+
+        <div class="cert-breadcrumb">
+          Portfolio <span>/</span> Certificates
+        </div>
+
+      </div>
+
+      <!-- PAGE INTRO -->
+
+      <section class="cert-page-header">
+
+        <div class="cert-page-heading">
+
+          <span class="section-index">
+            ✦ MY JOURNEY / 06 — CERTIFICATES ✦
+          </span>
+
+          <h1>
+            Every Step,<br>
+            <em>A Little Achievement.</em>
+          </h1>
+
+          <p>
+            Every certificate tells a story of learning, challenges,
+            and growth. Here are the milestones that have shaped
+            my journey in technology.
+          </p>
+
+        </div>
+
+        <div class="cert-total">
+          <strong>07</strong>
+          <span>Certificates &amp; Achievements</span>
+        </div>
+
+      </section>
+
+      <!-- CERTIFICATE SECTION HEADING -->
+
+      <div class="cert-list-heading">
+
+        <div>
+          <h2>Learning &amp; Achievements</h2>
+          <p>A collection of experiences and things I've learned.</p>
+        </div>
+
+        <span>2024 — 2025</span>
+
+      </div>
+
+      <!-- =====================================
+           CERTIFICATE GRID
+      ====================================== -->
+
+      <section class="all-cert-grid" aria-label="All certificates">
+
+        <!-- CERTIFICATE 01 -->
+
+        <article class="certificate-card">
+
+          <div class="certificate-thumb">
+            <img
+              src="assets/certificates/certificate-01.jpeg"
+              alt="Student Skill Competition - Web Technology certificate"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="certificate-info">
+            <span>STUDENT SKILL COMPETITION</span>
+            <h3>Web Technology Certificate as Peserta</h3>
+            <small>2025</small>
+          </div>
+
+          <button
+            class="cert-view"
+            type="button"
+            data-cert="Certificate 01"
+          >
+            View ↗
+          </button>
+
+        </article>
+
+        <!-- CERTIFICATE 02 -->
+
+        <article class="certificate-card">
+
+          <div class="certificate-thumb">
+            <img
+              src="assets/certificates/certificate-02.png"
+              alt="Internship certificate from PT Piramida Teknologi Informasi"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="certificate-info">
+            <span>MAGANG / INTERNSHIP</span>
+            <h3>Internship at PT. Piramida Teknologi Informasi</h3>
+            <small>2025</small>
+          </div>
+
+          <button
+            class="cert-view"
+            type="button"
+            data-cert="Certificate 02"
+          >
+            View ↗
+          </button>
+
+        </article>
+
+        <!-- CERTIFICATE 03 -->
+
+        <article class="certificate-card">
+
+          <div class="certificate-thumb">
+            <img
+              src="assets/certificates/certificate-03.jpeg"
+              alt="Lomba Kompetensi Siswa - Top 5 Winner certificate"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="certificate-info">
+            <span>LOMBA KOMPETENSI SISWA</span>
+            <h3>Top 5 Winner — Web Technology</h3>
+            <small>2025</small>
+          </div>
+
+          <button
+            class="cert-view"
+            type="button"
+            data-cert="Certificate 03"
+          >
+            View ↗
+          </button>
+
+        </article>
+
+        <!-- CERTIFICATE 04 -->
+
+        <article class="certificate-card">
+
+          <div class="certificate-thumb">
+            <img
+              src="assets/certificates/certificate-04.jpeg"
+              alt="Konkiti - Favorite Winner certificate"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="certificate-info">
+            <span>LOMBA KONKITI</span>
+            <h3>Favorite Winner — Web Technology</h3>
+            <small>2024</small>
+          </div>
+
+          <button
+            class="cert-view"
+            type="button"
+            data-cert="Certificate 04"
+          >
+            View ↗
+          </button>
+
+        </article>
+
+        <!-- CERTIFICATE 05 -->
+
+        <article class="certificate-card">
+
+          <div class="certificate-thumb">
+            <img
+              src="assets/certificates/certificate-05.jpeg"
+              alt="Dicoding - Belajar Dasar AI certificate"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="certificate-info">
+            <span>DICODING ACADEMY</span>
+            <h3>Belajar Dasar AI</h3>
+            <small>2024</small>
+          </div>
+
+          <button
+            class="cert-view"
+            type="button"
+            data-cert="Certificate 05"
+          >
+            View ↗
+          </button>
+
+        </article>
+
+        <!-- CERTIFICATE 06 -->
+
+        <article class="certificate-card">
+
+          <div class="certificate-thumb">
+            <img
+              src="assets/certificates/certificate-06.jpeg"
+              alt="Dicoding - Belajar Dasar Pemrograman Web certificate"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="certificate-info">
+            <span>DICODING ACADEMY</span>
+            <h3>Belajar Dasar Pemrograman Web</h3>
+            <small>2024</small>
+          </div>
+
+          <button
+            class="cert-view"
+            type="button"
+            data-cert="Certificate 06"
+          >
+            View ↗
+          </button>
+
+        </article>
+
+        <!-- CERTIFICATE 07 -->
+
+        <article class="certificate-card">
+
+          <div class="certificate-thumb">
+            <img
+              src="assets/certificates/certificate-07.jpeg"
+              alt="Dicoding - Belajar Membuat Front-End Web untuk Pemula certificate"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="certificate-info">
+            <span>DICODING ACADEMY</span>
+            <h3>Belajar Membuat Front-End Web untuk Pemula</h3>
+            <small>2024</small>
+          </div>
+
+          <button
+            class="cert-view"
+            type="button"
+            data-cert="Certificate 07"
+          >
+            View ↗
+          </button>
+
+        </article>
+
+      </section>
+
+      <!-- =====================================
+           FOOTER
+      ====================================== -->
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span>© <span id="year"></span> Ima Aulia M.</span>
+          <span>Designed & built with curiosity.</span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- JAVASCRIPT -->
+  <script src="assets/js/script.js"></script>
+
+</body>
+</html>
