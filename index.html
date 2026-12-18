@@ -499,7 +499,7 @@
     </section>
     
     <!-- PROJECT DETAIL MODAL -->
-    <div class="project-modal" id="projectModal">
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
       <div class="project-modal-overlay" id="projectModalOverlay"></div>
     
       <div class="project-modal-content">
@@ -638,11 +638,11 @@
              data-link="https://github.com/imaauliam-arch"
              target="_blank" rel="noreferrer">GitHub</a>
 
-          <a href="www.linkedin.com/in/imaauliam"
+          <a href="https://www.linkedin.com/in/imaauliam"
              class="contact-link"
              data-label="LinkedIn"
              data-value="www.linkedin.com/in/imaauliam"
-             data-link="www.linkedin.com/in/imaauliam"
+             data-link="https://www.linkedin.com/in/imaauliam"
              target="_blank" rel="noreferrer">LinkedIn</a>
 
           <a href="https://www.instagram.com/_bb.im?igsh=MTR4MzRyMTFkMG5ubg=="
@@ -670,18 +670,6 @@
       <a href="#home">Back to top ↑</a>
     </div>
   </footer>
-
-  <div class="modal" id="projectModal" aria-hidden="true">
-    <div class="modal-backdrop close-modal"></div>
-    <div class="modal-card">
-      <button class="modal-close close-modal" aria-label="Close">×</button>
-      <span class="section-index" id="modalType">PROJECT</span>
-      <h2 id="modalTitle">Project title</h2>
-      <p id="modalDescription"></p>
-      <div class="modal-tags" id="modalTags"></div>
-      <div class="modal-actions"><a href="#" id="modalGithub" target="_blank" rel="noreferrer" class="btn btn-primary">GitHub ↗</a><a href="#" id="modalDemo" target="_blank" rel="noreferrer" class="btn btn-ghost">Live Demo ↗</a></div>
-    </div>
-  </div>
 
   <div class="toast" id="toast">Replace this placeholder with your real content ✦</div>
   <script src="js/data.js"></script>

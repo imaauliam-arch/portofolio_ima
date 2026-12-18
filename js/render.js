@@ -33,8 +33,10 @@ function setupMore(btnId, itemSel, limit, getList) {
     const items = getList();
     items.forEach((el,i) => el.style.display = (open || i < limit) ? "" : "none");
     btn.style.display = items.length > limit ? "" : "none";
-    btn.querySelector(".more-label").textContent = open ? "Lihat Lebih Sedikit" : "Lihat Lebih Banyak";
+    const label = btn.querySelector(".more-label");
+    if (label) label.textContent = open ? "Lihat Lebih Sedikit" : "Lihat Lebih Banyak";
     btn.classList.toggle("active", open);
+    btn.setAttribute("aria-expanded", String(open));
   };
   btn.addEventListener("click", () => { open = !open; update(); });
   update(); return update;
@@ -45,6 +47,8 @@ const projUpdate = setupMore("seeMoreProjects", ".project-card", PROJECTS_VISIBL
   () => { projCards.forEach(c => c.style.display = "none"); return projCards.filter(c => projFilter==="all" || c.dataset.category===projFilter); });
 document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
-  b.classList.add("active"); projFilter = b.dataset.filter; projUpdate();
+  b.classList.add("active");
+  projFilter = b.dataset.filter || "all";
+  projUpdate();
 }));
 setupMore("seeMoreCerts", ".certificate-card", CERTS_VISIBLE, () => [...document.querySelectorAll(".certificate-card")]);
